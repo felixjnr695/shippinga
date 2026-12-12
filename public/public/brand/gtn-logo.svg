@@ -1,0 +1,11 @@
+<svg viewBox="0 0 560 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GTN — Global Transport Network">
+  <rect x="8" y="18" width="104" height="104" rx="24" fill="#0B1B2B"/>
+  <path d="M37 45h23a25 25 0 1 1 0 50H37V45Z" fill="none" stroke="#FBFAF7" stroke-width="6"/>
+  <path d="M61 70h23" stroke="#2E7C8C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M79 54l12 16-12 16" fill="none" stroke="#FBFAF7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="70" r="5" fill="#E4573D"/>
+  <circle cx="61" cy="45" r="3" fill="#2E7C8C"/>
+  <circle cx="61" cy="95" r="3" fill="#2E7C8C"/>
+  <text x="136" y="71" font-family="Manrope, Arial, sans-serif" font-size="45" font-weight="800" letter-spacing="-1" fill="#0B1B2B">GTN</text>
+  <text x="138" y="99" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="#2E7C8C">GLOBAL TRANSPORT NETWORK</text>
+</svg>

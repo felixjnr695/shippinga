@@ -1,0 +1,21 @@
+# Global Transport Network
+
+> Global Transport Network (GTN) coordinates international freight and logistics across air, ocean and road. Planning, documentation, transport and communication are connected as one journey from origin to destination. Coverage, routing and timing are confirmed per shipment.
+
+Website: https://globaltransportnetwork.org/
+
+## Pages
+- [Services](https://globaltransportnetwork.org/services): freight forwarding, air freight, ocean freight, road transport, customs coordination, warehousing and distribution.
+- [Freight modes](https://globaltransportnetwork.org/fleet): air, ocean, road and support modes.
+- [Coverage](https://globaltransportnetwork.org/coverage): coverage and routing confirmed per shipment.
+- [About](https://globaltransportnetwork.org/about): mission, vision and approach.
+- [Business freight](https://globaltransportnetwork.org/carriers): freight coordination for businesses moving goods across borders.
+- [Drivers and partners](https://globaltransportnetwork.org/drivers): introduce driving or logistics experience; no current opportunities are implied.
+- [Careers](https://globaltransportnetwork.org/careers): current openings, if any.
+- [Contact](https://globaltransportnetwork.org/contact): freight, logistics, quote and partnership enquiries.
+- [Get a quote](https://globaltransportnetwork.org/quote): share route, cargo and timing details.
+- [Track a shipment](https://globaltransportnetwork.org/track): enter a GTN tracking reference.
+
+## Notes
+- Public contact details are listed only when confirmed.
+- Freight imagery is illustrative and does not represent a verified GTN-owned fleet.

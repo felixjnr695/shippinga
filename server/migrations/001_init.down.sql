@@ -1,0 +1,24 @@
+-- Rollback initial schema (safe only on a database with no protected financial history).
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS schema_migrations;
+DROP TABLE IF EXISTS system_settings;
+DROP TABLE IF EXISTS audit_logs;
+DROP TABLE IF EXISTS email_logs;
+DROP TABLE IF EXISTS receipts;
+DROP TABLE IF EXISTS payment_reversals;
+DROP TABLE IF EXISTS payments;
+DROP TABLE IF EXISTS invoice_items;
+DROP TABLE IF EXISTS invoices;
+DROP TABLE IF EXISTS follow_ups;
+DROP TABLE IF EXISTS contact_enquiries;
+DROP TABLE IF EXISTS quote_requests;
+DROP TABLE IF EXISTS shipment_notes;
+DROP TABLE IF EXISTS tracking_events;
+DROP TABLE IF EXISTS shipments;
+DROP TABLE IF EXISTS customers;
+DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS role_permissions;
+DROP TABLE IF EXISTS permissions;
+DROP TABLE IF EXISTS roles;
+SET FOREIGN_KEY_CHECKS = 1;

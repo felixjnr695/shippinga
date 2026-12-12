@@ -1,0 +1,1122 @@
+{
+ "sources": {
+  "hero/velcotiy-hero-desktop.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/hero/velcotiy-hero-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "edits": [
+    {
+     "box": [
+      1210,
+      466,
+      45,
+      14
+     ],
+     "large": false,
+     "bg": 138.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      667,
+      547,
+      37,
+      8
+     ],
+     "large": false,
+     "bg": 12.0,
+     "text_color": "white",
+     "tag": false
+    },
+    {
+     "box": [
+      1488,
+      447,
+      42,
+      17
+     ],
+     "large": false,
+     "bg": 19.0,
+     "text_color": "white",
+     "tag": false
+    },
+    {
+     "box": [
+      1033,
+      626,
+      34,
+      10
+     ],
+     "large": false,
+     "bg": 170.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      901,
+      542,
+      28,
+      8
+     ],
+     "large": false,
+     "bg": 160.0,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "b24c745727f2661ef6b5b7ddbb2e6413bba4b6ce0737370501e7494a29dc6d5e"
+  },
+  "hero/velcotiy-hero-mobile.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/hero/velcotiy-hero-mobile.webp",
+   "size": [
+    941,
+    1672
+   ],
+   "edits": [
+    {
+     "box": [
+      106,
+      1102,
+      47,
+      11
+     ],
+     "large": false,
+     "bg": 168.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      603,
+      1030,
+      45,
+      12
+     ],
+     "large": false,
+     "bg": 149.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      392,
+      1235,
+      42,
+      9
+     ],
+     "large": false,
+     "bg": 151.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      310,
+      1103,
+      32,
+      10
+     ],
+     "large": false,
+     "bg": 160.0,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "0204de8dbe10c59f943c83286db593b64b8541f9f4dab4c4b0743c1a8844ccf3"
+  },
+  "hero/velcotiy-sorting-desktop.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/hero/velcotiy-sorting-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "edits": [
+    {
+     "box": [
+      863,
+      375,
+      48,
+      10
+     ],
+     "large": false,
+     "bg": 169.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1296,
+      403,
+      26,
+      8
+     ],
+     "large": false,
+     "bg": 185.5,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "c52e42882e2b3ab5840494c5810712fccc95dc76090931082556c16944bb86c5"
+  },
+  "hero/velcotiy-loading-desktop.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/hero/velcotiy-loading-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "edits": [
+    {
+     "box": [
+      424,
+      471,
+      60,
+      13
+     ],
+     "large": false,
+     "bg": 27.0,
+     "text_color": "white",
+     "tag": false
+    },
+    {
+     "box": [
+      391,
+      541,
+      47,
+      9
+     ],
+     "large": false,
+     "bg": 19.5,
+     "text_color": "white",
+     "tag": false
+    },
+    {
+     "box": [
+      506,
+      568,
+      46,
+      11
+     ],
+     "large": false,
+     "bg": 176.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1098,
+      671,
+      53,
+      14
+     ],
+     "large": false,
+     "bg": 112.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1278,
+      663,
+      41,
+      11
+     ],
+     "large": false,
+     "bg": 97.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1589,
+      368,
+      66,
+      31
+     ],
+     "large": false,
+     "bg": 152.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      726,
+      512,
+      30,
+      11
+     ],
+     "large": false,
+     "bg": 112.0,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "4f54b7d8337ea839625658f7d83036e910799911e120632eeacd420b55bc8f8d"
+  },
+  "hero/velcotiy-loading-mobile.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/hero/velcotiy-loading-mobile.webp",
+   "size": [
+    941,
+    1672
+   ],
+   "edits": [
+    {
+     "box": [
+      165,
+      915,
+      61,
+      11
+     ],
+     "large": false,
+     "bg": 24.0,
+     "text_color": "white",
+     "tag": false
+    },
+    {
+     "box": [
+      95,
+      989,
+      46,
+      9
+     ],
+     "large": false,
+     "bg": 20.5,
+     "text_color": "white",
+     "tag": false
+    },
+    {
+     "box": [
+      100,
+      1080,
+      46,
+      13
+     ],
+     "large": false,
+     "bg": 186.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      555,
+      977,
+      28,
+      8
+     ],
+     "large": false,
+     "bg": 197.0,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "ce38509342725d9cbab7ac3111c4f28d5f42fec9ec3b330d5b24aa88e7af2c03"
+  },
+  "hero/velcotiy-departure-desktop.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/hero/velcotiy-departure-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "edits": [
+    {
+     "box": [
+      1628,
+      462,
+      40,
+      14
+     ],
+     "large": false,
+     "bg": 16.0,
+     "text_color": "white",
+     "tag": false
+    },
+    {
+     "box": [
+      592,
+      585,
+      66,
+      20
+     ],
+     "large": false,
+     "bg": 162.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1315,
+      549,
+      30,
+      9
+     ],
+     "large": false,
+     "bg": 12.0,
+     "text_color": "white",
+     "tag": false
+    }
+   ],
+   "sha256": "7392f31c64351f0207d08c0cdb89feab46841658ea3a67bb073d31616412fabd"
+  },
+  "hero/velcotiy-departure-mobile.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/hero/velcotiy-departure-mobile.webp",
+   "size": [
+    941,
+    1672
+   ],
+   "edits": [
+    {
+     "box": [
+      202,
+      1040,
+      54,
+      28
+     ],
+     "large": false,
+     "bg": 167.0,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "103a219827ecf4ce09d823e7156cb7dada7878a5c886eb5f876cc314a724b66c"
+  },
+  "hero/velcotiy-toronto-desktop.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/hero/velcotiy-toronto-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "edits": [
+    {
+     "box": [
+      886,
+      535,
+      71,
+      25
+     ],
+     "large": false,
+     "bg": 203.5,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "7198c63af4e1abb6e82d5040636cb3d3433d66040f3b1f39a9b6a2349a898c80"
+  },
+  "hero/velcotiy-toronto-mobile.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/hero/velcotiy-toronto-mobile.webp",
+   "size": [
+    941,
+    1672
+   ],
+   "edits": [
+    {
+     "box": [
+      399,
+      1040,
+      53,
+      45
+     ],
+     "large": false,
+     "bg": 207.0,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "cdbb87c314040ade9929c288d6f4a09d0bc4c03891475b97ee1615b6e09249e3"
+  },
+  "film/velcotiy-logistics-poster-branded.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/film/velcotiy-logistics-poster-branded.webp",
+   "size": [
+    1915,
+    821
+   ],
+   "edits": [
+    {
+     "box": [
+      1172,
+      290,
+      76,
+      30
+     ],
+     "large": false,
+     "bg": 205.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1468,
+      290,
+      76,
+      30
+     ],
+     "large": false,
+     "bg": 161.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1582,
+      295,
+      92,
+      30
+     ],
+     "large": false,
+     "bg": 209.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1729,
+      289,
+      70,
+      20
+     ],
+     "large": false,
+     "bg": 163.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1858,
+      295,
+      57,
+      26
+     ],
+     "large": false,
+     "bg": 223.0,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "0b9bf7a09cab545e3acdb284b2518e63e3edbe1d09672e56c155d1b301696c29"
+  },
+  "operations/operations-center-branded.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/operations/operations-center-branded.webp",
+   "size": [
+    1774,
+    887
+   ],
+   "edits": [
+    {
+     "box": [
+      314,
+      560,
+      84,
+      34
+     ],
+     "large": false,
+     "bg": 173.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      599,
+      572,
+      46,
+      20
+     ],
+     "large": false,
+     "bg": 183.0,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "4c92756a33e7649674c3c81588358645686a9e23044d1ee28b811939c12aa9e8"
+  },
+  "ev/ev-delivery-branded.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/ev/ev-delivery-branded.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "edits": [
+    {
+     "box": [
+      839,
+      447,
+      432,
+      118
+     ],
+     "large": true,
+     "bg": 224.3,
+     "text_color": "navy",
+     "tag": true
+    }
+   ],
+   "sha256": "1126b7ad9a040625a77c0825665547221bc6edd1ac30c1fd48f8808a9c9af6a4"
+  },
+  "fleet/fleet-lineup-branded.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/fleet/fleet-lineup-branded.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "edits": [
+    {
+     "box": [
+      84,
+      490,
+      86,
+      32
+     ],
+     "large": false,
+     "bg": 212.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      375,
+      467,
+      76,
+      26
+     ],
+     "large": false,
+     "bg": 199.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      614,
+      430,
+      68,
+      41
+     ],
+     "large": false,
+     "bg": 185.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      798,
+      390,
+      82,
+      45
+     ],
+     "large": false,
+     "bg": 219.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1037,
+      373,
+      101,
+      19
+     ],
+     "large": false,
+     "bg": 214.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1126,
+      451,
+      74,
+      20
+     ],
+     "large": false,
+     "bg": 203.0,
+     "text_color": "navy",
+     "tag": false
+    },
+    {
+     "box": [
+      1298,
+      343,
+      86,
+      19
+     ],
+     "large": false,
+     "bg": 218.0,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "a05033dd701ae22cb94f2356fc5c3314d05fce1b64f68c5bb43c8111b51582a9"
+  },
+  "fleet/cargo-van-branded.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/fleet/cargo-van-branded.webp",
+   "size": [
+    1536,
+    1024
+   ],
+   "edits": [
+    {
+     "box": [
+      942,
+      287,
+      434,
+      94
+     ],
+     "large": true,
+     "bg": 219.3,
+     "text_color": "navy",
+     "tag": true
+    }
+   ],
+   "sha256": "f89441fd92260858d6692c171bf732a7e85d237e7a7f09d397e1981b74d145e1"
+  },
+  "fleet/compact-cargo-branded.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/fleet/compact-cargo-branded.webp",
+   "size": [
+    1536,
+    1024
+   ],
+   "edits": [
+    {
+     "box": [
+      1058,
+      280,
+      332,
+      60
+     ],
+     "large": true,
+     "bg": 224.7,
+     "text_color": "navy",
+     "tag": true
+    }
+   ],
+   "sha256": "939729b66f944c9e2255dd98a07f656f5292364954ee791276e843926f509002"
+  },
+  "fleet/large-cargo-branded.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/fleet/large-cargo-branded.webp",
+   "size": [
+    1536,
+    1024
+   ],
+   "edits": [
+    {
+     "box": [
+      167,
+      307,
+      508,
+      98
+     ],
+     "large": true,
+     "bg": 223.7,
+     "text_color": "navy",
+     "tag": true
+    }
+   ],
+   "sha256": "08e56ec74b624752deef088fca8e4951c3423134b96dac2b881ebb42f49ce00d"
+  },
+  "fleet/sedan-branded.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/fleet/sedan-branded.webp",
+   "size": [
+    1536,
+    1024
+   ],
+   "edits": [
+    {
+     "box": [
+      831,
+      463,
+      231,
+      60
+     ],
+     "large": true,
+     "bg": 173.0,
+     "text_color": "navy",
+     "tag": false
+    }
+   ],
+   "sha256": "d751140ec919be45db6c65a1bc2c44e55452da4f7f40688a7414e94501b446b9"
+  },
+  "fleet/suv-branded.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/fleet/suv-branded.webp",
+   "size": [
+    1536,
+    1024
+   ],
+   "edits": [
+    {
+     "box": [
+      867,
+      436,
+      338,
+      79
+     ],
+     "large": true,
+     "bg": 217.7,
+     "text_color": "navy",
+     "tag": true
+    }
+   ],
+   "sha256": "8ea33dbc9e2cf9a97cc74bd891313ccbe4b4d603c2113e6163c8d30cf219bd9d"
+  },
+  "city/toronto-final-mile.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/city/toronto-final-mile.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "edits": [],
+   "sha256": "9236e7572e5bc99d226ff157a2e12a81317c47f6ed6d7700f2d12cf967fcb391"
+  },
+  "city/toronto-delivery-branded.webp": {
+   "src": "3d-motion-logistics-website-main/public/media/city/toronto-delivery-branded.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "edits": [],
+   "sha256": "9236e7572e5bc99d226ff157a2e12a81317c47f6ed6d7700f2d12cf967fcb391"
+  }
+ },
+ "targets": {
+  "gtn-hero-warehouse.webp": {
+   "source": "hero/velcotiy-hero-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 341308,
+   "sha256": "ce1660b6da0af6b69db9a85ac1bc7f8df2d53cceda70d9f832b4afdec5e80d46"
+  },
+  "gtn-hero-warehouse-768.webp": {
+   "source": "hero/velcotiy-hero-mobile.webp",
+   "size": [
+    941,
+    1672
+   ],
+   "bytes": 288934,
+   "sha256": "05c1c63ae01338efe1b6264e264a09229dfa4c90394f70e7ecf1889315c0f457"
+  },
+  "gtn-hero-documents.webp": {
+   "source": "hero/velcotiy-sorting-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 233252,
+   "sha256": "fde44109e44a12befe1446d6164b4c31626dc7de089588bf76fcb87c9651c6de"
+  },
+  "gtn-hero-documents-768.webp": {
+   "source": "hero/velcotiy-sorting-desktop.webp",
+   "size": [
+    768,
+    432
+   ],
+   "bytes": 95408,
+   "sha256": "752bdbf70d19d6b08645fb2971ba7421c37c1b5a6e6b0139be3d4216a23782de"
+  },
+  "gtn-hero-road.webp": {
+   "source": "hero/velcotiy-loading-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 335678,
+   "sha256": "f2acca2b4607add75663f28196bd5a2cb772dec20eb6f3447d1ab73795163f42"
+  },
+  "gtn-hero-road-768.webp": {
+   "source": "hero/velcotiy-loading-mobile.webp",
+   "size": [
+    941,
+    1672
+   ],
+   "bytes": 325930,
+   "sha256": "69ba800b44b3a5507b5bf6ab3089a80ae841b186e728fe4bf2e9fc62e3f8e05e"
+  },
+  "gtn-hero-ocean.webp": {
+   "source": "hero/velcotiy-departure-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 246400,
+   "sha256": "0f14fd15847cd8088f51089ca49a42e0de6ce70f955b5ab876580831d23e748d"
+  },
+  "gtn-hero-ocean-768.webp": {
+   "source": "hero/velcotiy-departure-mobile.webp",
+   "size": [
+    941,
+    1672
+   ],
+   "bytes": 214166,
+   "sha256": "92df0973e2f68b6f1724b253de1caa9014b7c575f38d5900b2c0be550be26e01"
+  },
+  "gtn-hero-air.webp": {
+   "source": "hero/velcotiy-toronto-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 296782,
+   "sha256": "83646b421740ac6a66c14cc9b33db73229bf6d54a8ca8e2453701271de95cd14"
+  },
+  "gtn-hero-air-768.webp": {
+   "source": "hero/velcotiy-toronto-mobile.webp",
+   "size": [
+    941,
+    1672
+   ],
+   "bytes": 240448,
+   "sha256": "47db71ccd186443587c64e8e4fe7765ed70f44b34e53e26b9dd7132bc31bbf81"
+  },
+  "gtn-journey.webp": {
+   "source": "film/velcotiy-logistics-poster-branded.webp",
+   "size": [
+    1915,
+    821
+   ],
+   "bytes": 237780,
+   "sha256": "4f7f49f87f4529e2640f64e1cbbb5b193596df88ea5e7b16d3137f414f932f59"
+  },
+  "gtn-journey-768.webp": {
+   "source": "film/velcotiy-logistics-poster-branded.webp",
+   "size": [
+    768,
+    329
+   ],
+   "bytes": 85958,
+   "sha256": "5674e437ec6e852c1cd7d1685a5ef06a87e99b8d274a0db882ac8e204e236fd9"
+  },
+  "gtn-journey-mobile.webp": {
+   "source": "film/velcotiy-logistics-poster-branded.webp",
+   "size": [
+    1915,
+    821
+   ],
+   "bytes": 237780,
+   "sha256": "4f7f49f87f4529e2640f64e1cbbb5b193596df88ea5e7b16d3137f414f932f59"
+  },
+  "gtn-journey-mobile-768.webp": {
+   "source": "film/velcotiy-logistics-poster-branded.webp",
+   "size": [
+    768,
+    329
+   ],
+   "bytes": 85958,
+   "sha256": "5674e437ec6e852c1cd7d1685a5ef06a87e99b8d274a0db882ac8e204e236fd9"
+  },
+  "gtn-mode-air.webp": {
+   "source": "fleet/fleet-lineup-branded.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 97916,
+   "sha256": "e223bc5db368ba6f6b3f5b09bdc94a3e53fb06e2bfd5c7d6062d0c6fa51af878"
+  },
+  "gtn-mode-air-768.webp": {
+   "source": "fleet/fleet-lineup-branded.webp",
+   "size": [
+    768,
+    432
+   ],
+   "bytes": 40398,
+   "sha256": "e2d3a924c30d509a18f66d867504002321e531a946bb08feb4e0060dfc9661e8"
+  },
+  "gtn-mode-ocean.webp": {
+   "source": "hero/velcotiy-departure-desktop.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 246400,
+   "sha256": "0f14fd15847cd8088f51089ca49a42e0de6ce70f955b5ab876580831d23e748d"
+  },
+  "gtn-mode-ocean-768.webp": {
+   "source": "hero/velcotiy-departure-desktop.webp",
+   "size": [
+    768,
+    432
+   ],
+   "bytes": 93974,
+   "sha256": "766c1d524c1ec53a8e5ec54e95c9c1a473e276b5691652d688aa21ea11006700"
+  },
+  "gtn-mode-road.webp": {
+   "source": "fleet/cargo-van-branded.webp",
+   "size": [
+    1536,
+    1024
+   ],
+   "bytes": 78152,
+   "sha256": "c28f90e4da4490077fdbb84e8fe49ce91856f070655c6f180e7a49cb0dbecf05"
+  },
+  "gtn-mode-road-768.webp": {
+   "source": "fleet/cargo-van-branded.webp",
+   "size": [
+    768,
+    512
+   ],
+   "bytes": 37750,
+   "sha256": "adc9ca8dd271f431b35ec834b62b21300b1798e339765649df2295bbf3e15019"
+  },
+  "gtn-mode-customs.webp": {
+   "source": "operations/operations-center-branded.webp",
+   "size": [
+    1774,
+    887
+   ],
+   "bytes": 148092,
+   "sha256": "4803a5cf05e3284f27588588a16ca11c255c84bbb7fbb4f980064616011a60b1"
+  },
+  "gtn-mode-customs-768.webp": {
+   "source": "operations/operations-center-branded.webp",
+   "size": [
+    768,
+    384
+   ],
+   "bytes": 62452,
+   "sha256": "1c67b2e98d24cb8852a38821eeac36a55cb632755402beac2c3c48318a9e8303"
+  },
+  "gtn-mode-warehouse.webp": {
+   "source": "film/velcotiy-logistics-poster-branded.webp",
+   "size": [
+    1915,
+    821
+   ],
+   "bytes": 237780,
+   "sha256": "4f7f49f87f4529e2640f64e1cbbb5b193596df88ea5e7b16d3137f414f932f59"
+  },
+  "gtn-mode-warehouse-768.webp": {
+   "source": "film/velcotiy-logistics-poster-branded.webp",
+   "size": [
+    768,
+    329
+   ],
+   "bytes": 85958,
+   "sha256": "5674e437ec6e852c1cd7d1685a5ef06a87e99b8d274a0db882ac8e204e236fd9"
+  },
+  "gtn-mode-distribution.webp": {
+   "source": "city/toronto-final-mile.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 350502,
+   "sha256": "bee1a02db54d463894a4e61abed2db140a530d54f96e4d565446718ccaec6c9d"
+  },
+  "gtn-mode-distribution-768.webp": {
+   "source": "city/toronto-final-mile.webp",
+   "size": [
+    768,
+    432
+   ],
+   "bytes": 126528,
+   "sha256": "254baf7d0cfefc9902ccb3534b54910301e02ab7e4be1627f27bc2be8e8b3a23"
+  },
+  "gtn-operations.webp": {
+   "source": "operations/operations-center-branded.webp",
+   "size": [
+    1774,
+    887
+   ],
+   "bytes": 148092,
+   "sha256": "4803a5cf05e3284f27588588a16ca11c255c84bbb7fbb4f980064616011a60b1"
+  },
+  "gtn-operations-768.webp": {
+   "source": "operations/operations-center-branded.webp",
+   "size": [
+    768,
+    384
+   ],
+   "bytes": 62452,
+   "sha256": "1c67b2e98d24cb8852a38821eeac36a55cb632755402beac2c3c48318a9e8303"
+  },
+  "gtn-delivery.webp": {
+   "source": "city/toronto-final-mile.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 350502,
+   "sha256": "bee1a02db54d463894a4e61abed2db140a530d54f96e4d565446718ccaec6c9d"
+  },
+  "gtn-delivery-768.webp": {
+   "source": "city/toronto-final-mile.webp",
+   "size": [
+    768,
+    432
+   ],
+   "bytes": 126528,
+   "sha256": "254baf7d0cfefc9902ccb3534b54910301e02ab7e4be1627f27bc2be8e8b3a23"
+  },
+  "gtn-care.webp": {
+   "source": "ev/ev-delivery-branded.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 82364,
+   "sha256": "74e304407d3ec4876c82df51b326f4a72051773f606a8a618600aceb4c6b4722"
+  },
+  "gtn-care-768.webp": {
+   "source": "ev/ev-delivery-branded.webp",
+   "size": [
+    768,
+    432
+   ],
+   "bytes": 33914,
+   "sha256": "7e4bc4a3e277a19f6338ed117fd2c3847e671e021dca2db9db223c309625c0d7"
+  },
+  "gtn-partner.webp": {
+   "source": "fleet/fleet-lineup-branded.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 97916,
+   "sha256": "e223bc5db368ba6f6b3f5b09bdc94a3e53fb06e2bfd5c7d6062d0c6fa51af878"
+  },
+  "gtn-partner-768.webp": {
+   "source": "fleet/fleet-lineup-branded.webp",
+   "size": [
+    768,
+    432
+   ],
+   "bytes": 40398,
+   "sha256": "e2d3a924c30d509a18f66d867504002321e531a946bb08feb4e0060dfc9661e8"
+  },
+  "gtn-coverage.webp": {
+   "source": "city/toronto-delivery-branded.webp",
+   "size": [
+    1672,
+    941
+   ],
+   "bytes": 350502,
+   "sha256": "bee1a02db54d463894a4e61abed2db140a530d54f96e4d565446718ccaec6c9d"
+  },
+  "gtn-coverage-768.webp": {
+   "source": "city/toronto-delivery-branded.webp",
+   "size": [
+    768,
+    432
+   ],
+   "bytes": 126528,
+   "sha256": "254baf7d0cfefc9902ccb3534b54910301e02ab7e4be1627f27bc2be8e8b3a23"
+  },
+  "gtn-about.webp": {
+   "source": "operations/operations-center-branded.webp",
+   "size": [
+    1774,
+    887
+   ],
+   "bytes": 148092,
+   "sha256": "4803a5cf05e3284f27588588a16ca11c255c84bbb7fbb4f980064616011a60b1"
+  },
+  "gtn-about-768.webp": {
+   "source": "operations/operations-center-branded.webp",
+   "size": [
+    768,
+    384
+   ],
+   "bytes": 62452,
+   "sha256": "1c67b2e98d24cb8852a38821eeac36a55cb632755402beac2c3c48318a9e8303"
+  }
+ }
+}

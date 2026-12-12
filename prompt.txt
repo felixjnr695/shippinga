@@ -1,0 +1,133 @@
+# GTN — Final Image Branding Refinement
+
+The previous GTN rebranding was generally successful, but some images still contain visible traces of the old Velocity branding, and some GTN applications look artificial.
+
+This stage is strictly for correcting those image defects. Do not redesign the website or replace its imagery.
+
+## 1. Work within the current repository
+
+- Work only inside the current repository.
+- Do not access sibling folders or other repositories.
+- Do not change the Admin, Server, website layout, routing or functionality.
+- Preserve all existing user work.
+- Do not modify `prompt.txt`.
+
+## 2. Find every remaining branding defect
+
+Inspect all images actually used by the public website, including images in nested asset directories.
+
+Look specifically for:
+
+- Velocity lettering remaining on workers' shirts and jackets.
+- Old logos partially visible beneath GTN branding.
+- Lettering distorted around clothing folds, wrinkles and body contours.
+- Old lettering on curved van and truck surfaces.
+- Old branding on vehicle doors, bonnets, rear panels and windows.
+- GTN logos that look like pasted banners, rectangular stickers or floating overlays.
+- Oversized branding that does not belong naturally on the object.
+
+Use visual inspection, not filename searches alone. Bent, curved, partially obscured and perspective-distorted lettering must also be identified.
+
+## 3. Correct the existing images professionally
+
+**Preserve the original image. Edit the branding inside it.**
+
+For every affected image:
+
+1. Keep an untouched backup.
+2. Identify the precise location of the old branding.
+3. Remove the old lettering completely.
+4. Reconstruct the underlying fabric, paintwork or surface.
+5. Apply the GTN identity directly to the appropriate surface.
+6. Inspect the result at full resolution.
+7. Compare it against the original image.
+
+Use precise local inpainting and perspective-aware image editing. Do not regenerate the entire photograph to fix a small branding defect.
+
+### Workers' uniforms
+
+- Remove all remaining Velocity lettering.
+- Respect fabric folds, wrinkles, seams and shadows.
+- Use a modest GTN embroidered or printed mark.
+- Make it appear physically attached to the garment.
+- Do not place a large rectangular patch over the original lettering unless the garment genuinely has that type of patch.
+
+### Vans, trucks and delivery vehicles
+
+- Remove the old lettering completely, even when it follows curved or angled surfaces.
+- Reconstruct the original paintwork and reflections.
+- Apply GTN lettering directly to the vehicle's existing body panels.
+- Respect perspective, curvature, panel boundaries, highlights and shadows.
+- Keep branding proportional to the vehicle and consistent with a premium professional logistics company.
+
+### Cars — particularly important
+
+One previously edited car has an oversized visible banner behind the GTN lettering.
+
+Correct this.
+
+- Remove the artificial banner completely.
+- Restore the original vehicle bodywork.
+- Integrate GTN directly into the appropriate painted body panel.
+- Use subtle, realistic vehicle branding.
+- Do not introduce a new banner, rectangular background, floating decal or oversized advertisement.
+- The GTN lettering must follow the actual shape and perspective of the car.
+
+## 4. Visual quality standard
+
+The result should look as though the original photograph was commissioned for Global Transport Network from the beginning.
+
+The branding must look physically present in the photograph, not digitally pasted onto it.
+
+Use the established GTN identity:
+
+- Abyss Navy `#0B1B2B`
+- Deep Harbour `#12314A`
+- Horizon Teal `#2E7C8C`
+- Signal Coral `#E4573D`
+- Warm White `#FBFAF7`
+
+Use restrained branding. Do not force every surface to carry a large logo.
+
+## 5. Editing capability and quality control
+
+Inspect the image-editing capabilities available in the current environment before starting.
+
+Do not pretend that an image has been professionally edited if the available tools cannot perform the required image-to-image editing or local inpainting.
+
+If an image cannot be corrected reliably:
+
+- Preserve the original.
+- Do not replace it with a different photograph.
+- Record the exact filename and defect.
+- Mark it for manual image editing.
+
+Inspect every corrected image at full resolution. Check that:
+
+- No Velocity lettering remains.
+- No ghosted or partially erased lettering remains.
+- GTN lettering is correctly spelled.
+- Branding follows the object's physical geometry.
+- No artificial banner or background panel has been introduced.
+- The original people, vehicles, composition, lighting and environment remain intact.
+
+## 6. Report and delivery
+
+Create or update `GTN_FINAL_IMAGE_BRANDING_REFINEMENT_REPORT.md` at the repository root.
+
+Document:
+
+- Every image inspected.
+- Every remaining Velocity occurrence found.
+- Every image corrected.
+- The correction applied to each image.
+- Before-and-after comparisons.
+- Images that still require manual editing.
+- Confirmation that unrelated website functionality was not changed.
+
+Run the appropriate project checks and verify the affected images in the browser.
+
+Commit and push the completed correction to `origin/main` after successful verification. Report the commit hash and push result.
+
+**Final objective:** The existing GTN photographs should look authentic and professionally branded. No remaining Velocity lettering, no crude overlays, no oversized banners, and no obvious AI-generated branding mistakes.
+

@@ -1,0 +1,11 @@
+import {Link,useLocation} from 'react-router-dom';
+import {ArrowUpRight} from 'lucide-react';
+import {siteConfig,hasLinkedIn,mailHref,phoneHref} from '../../config/siteConfig';
+import {BrandLogo} from '../common/BrandLogo';
+const columns=[{title:'Solutions',links:[['Freight forwarding','/services#freight-forwarding'],['Air freight','/services#air-freight'],['Ocean freight','/services#ocean-freight'],['Road transport','/services#road-transport'],['Customs coordination','/services#customs-coordination'],['Warehousing & distribution','/services#warehousing-distribution']]},{title:'Company',links:[['About','/about'],['Coverage','/coverage'],['Freight modes','/fleet'],['Business','/carriers'],['Careers','/careers'],['Contact','/contact']]},{title:'Resources',links:[['Track a shipment','/track'],['Request a quote','/quote'],['Drivers & partners','/drivers']]}];
+export function Footer(){
+  const {pathname}=useLocation();
+  const email=mailHref();
+  const phone=phoneHref();
+  return <footer className="footer"><div className="container">{pathname!=='/carriers'&&<div className="footer-top"><div><p className="eyebrow"><span className="eyebrow-dot"/>READY TO MOVE?</p><h2>Let’s connect<br/>your next shipment.</h2></div><Link to="/contact" className="footer-cta">Start a conversation <ArrowUpRight/></Link></div>}<div className="footer-columns"><div className="footer-intro"><Link to="/" className="footer-logo" aria-label="Global Transport Network home"><BrandLogo/></Link><p>{siteConfig.tagline} {siteConfig.mainLine}</p><div className="footer-contact">{email?<a href={email}>{siteConfig.businessEmail}</a>:<Link to="/contact">Contact GTN</Link>}{phone&&<a href={phone}>{siteConfig.businessPhone}</a>}</div>{hasLinkedIn()&&<div className="footer-job-links"><a href={siteConfig.linkedinCompanyUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>}</div>{columns.map(col=><div key={col.title}><h3>{col.title}</h3>{col.links.map(([label,to])=><Link key={label} to={to}>{label}</Link>)}</div>)}</div><div className="footer-bottom"><span>© {new Date().getFullYear()} {siteConfig.legalName}. All rights reserved.</span><span>International freight and logistics coordination.</span></div></div></footer>
+}

@@ -1,0 +1,19 @@
+-- Roll back complete shipment detail fields.
+ALTER TABLE shipments
+  DROP COLUMN show_declared_value,
+  DROP COLUMN declared_value_currency,
+  DROP COLUMN declared_value,
+  DROP COLUMN customs_info,
+  DROP COLUMN special_handling,
+  DROP COLUMN package_height_cm,
+  DROP COLUMN package_width_cm,
+  DROP COLUMN package_length_cm,
+  DROP COLUMN estimated_delivery_date,
+  DROP COLUMN recipient_country,
+  DROP COLUMN recipient_postal_code,
+  DROP COLUMN recipient_region,
+  DROP COLUMN recipient_city,
+  DROP COLUMN sender_country,
+  DROP COLUMN sender_postal_code,
+  DROP COLUMN sender_region,
+  DROP COLUMN sender_city;
