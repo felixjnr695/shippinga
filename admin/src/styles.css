@@ -104,13 +104,13 @@ p { margin: 0; }
 }
 
 .brand { display: flex; gap: 12px; align-items: center; padding: 20px 18px 16px; }
-.brand-mark {
+ .brand-mark {
   width: 42px; height: 42px; border-radius: 10px;
-  background: linear-gradient(135deg, #1d7be0, #0ea5e9);
-  color: #fff; font-weight: 700; letter-spacing: 0.5px;
-  display: grid; place-items: center; font-size: 14px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  background: transparent;
+  display: grid; place-items: center; overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
 }
+.brand-mark img { width: 42px; height: 42px; display: block; }
 .brand-name { color: #fff; font-weight: 600; font-size: 14px; }
 .brand-sub { color: var(--sidebar-title); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; }
 

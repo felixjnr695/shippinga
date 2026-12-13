@@ -34,7 +34,7 @@ export function LoginPage() {
     <div className="auth-shell">
       <aside className="auth-aside">
         <div>
-          <div className="brand"><div className="brand-mark">GTN</div><div><div className="brand-name">Global Transport Network</div><div className="brand-sub" style={{ color: '#7f97b8' }}>Operations console</div></div></div>
+          <div className="brand"><div className="brand-mark" aria-hidden="true"><img src="/brand/gtn-mark.svg" alt="" width="42" height="42" /></div><div><div className="brand-name">Global Transport Network</div><div className="brand-sub" style={{ color: '#7f97b8' }}>Operations console</div></div></div>
         </div>
         <div>
           <h2>Every shipment, invoice and customer in one secure workspace.</h2>

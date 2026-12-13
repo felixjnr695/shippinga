@@ -138,6 +138,9 @@ export const api = {
     get(id: number): Promise<{ shipment: Shipment; events: TrackingEvent[]; notes: ShipmentNote[]; financials: ShipmentFinancials }> {
       return request('GET', `/api/shipments/${id}`);
     },
+    trackingDocumentUrl(id: number): string {
+      return apiUrl(`/api/shipments/${id}/tracking-document.pdf`);
+    },
     create(body: Record<string, unknown>): Promise<{ shipment: Shipment }> {
       return request('POST', '/api/shipments', { body });
     },

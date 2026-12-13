@@ -5,7 +5,7 @@ import { execute, query, queryOne, withTransaction } from '../db/pool';
 import { ApiError, asyncHandler } from '../lib/errors';
 import { parseBody, parsePagination, likeTerm } from '../lib/http';
 import { formatCents, formatQuantityMilli, formatRate, parseQuantityMilli } from '../lib/money';
-import { invoiceNumber } from '../lib/ids';
+import { invoiceReference } from '../lib/ids';
 import { toDateOnly } from '../lib/datetime';
 import { writeAudit } from '../lib/audit';
 import { clientIp } from '../lib/auth';
@@ -232,35 +232,47 @@ router.post(
     const customerId = data.customerId ? Number(data.customerId) : shipment.customer_id;
 
     const id = await withTransaction(async (conn) => {
-      const [result] = await conn.execute(
-        `INSERT INTO invoices (shipment_id, customer_id, status, currency, subtotal, discount_type, discount_value, discount_amount, tax_rate, tax_amount, total, amount_paid,
-           issue_date, due_date, terms, notes, billing_name, billing_company, billing_email, billing_address, created_by, replaces_invoice_id, created_at, updated_at)
-         VALUES (?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3), UTC_TIMESTAMP(3))`,
-        [
-          shipmentId,
-          customerId ?? null,
-          currency,
-          formatCents(calc.subtotalCents),
-          calc.discountType,
-          calc.discountValueScaled,
-          formatCents(calc.discountAmountCents),
-          formatRate(calc.taxRateScaled),
-          formatCents(calc.taxAmountCents),
-          formatCents(calc.totalCents),
-          data.issueDate ? toDateOnly(data.issueDate) : null,
-          data.dueDate ? toDateOnly(data.dueDate) : null,
-          data.terms ?? settings.invoiceTerms,
-          data.notes ?? null,
-          billingName,
-          billingCompany,
-          billingEmail,
-          billingAddress,
-          user.id,
-          data.replacesInvoiceId ? Number(data.replacesInvoiceId) : null,
-        ],
-      );
-      const newId = Number((result as { insertId: number }).insertId);
-      await conn.execute('UPDATE invoices SET invoice_number = ? WHERE id = ?', [invoiceNumber(newId), newId]);
+      let newId = 0;
+      let ref = '';
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        ref = invoiceReference();
+        try {
+          const [result] = await conn.execute(
+            `INSERT INTO invoices (invoice_number, shipment_id, customer_id, status, currency, subtotal, discount_type, discount_value, discount_amount, tax_rate, tax_amount, total, amount_paid,
+               issue_date, due_date, terms, notes, billing_name, billing_company, billing_email, billing_address, created_by, replaces_invoice_id, created_at, updated_at)
+             VALUES (?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3), UTC_TIMESTAMP(3))`,
+            [
+              ref,
+              shipmentId,
+              customerId ?? null,
+              currency,
+              formatCents(calc.subtotalCents),
+              calc.discountType,
+              calc.discountValueScaled,
+              formatCents(calc.discountAmountCents),
+              formatRate(calc.taxRateScaled),
+              formatCents(calc.taxAmountCents),
+              formatCents(calc.totalCents),
+              data.issueDate ? toDateOnly(data.issueDate) : null,
+              data.dueDate ? toDateOnly(data.dueDate) : null,
+              data.terms ?? settings.invoiceTerms,
+              data.notes ?? null,
+              billingName,
+              billingCompany,
+              billingEmail,
+              billingAddress,
+              user.id,
+              data.replacesInvoiceId ? Number(data.replacesInvoiceId) : null,
+            ],
+          );
+          newId = Number((result as { insertId: number }).insertId);
+          break;
+        } catch (err) {
+          if ((err as { code?: string }).code === 'ER_DUP_ENTRY' && attempt < 5) continue;
+          throw err;
+        }
+      }
+      if (!newId) throw ApiError.conflict('Could not generate a unique invoice reference. Please try again.');
       await insertItems(conn, newId, calc);
       await writeAudit({
         actorId: user.id,
@@ -268,7 +280,7 @@ router.post(
         action: 'invoice_created',
         entityType: 'invoice',
         entityId: newId,
-        context: { shipmentId, total: formatCents(calc.totalCents), currency },
+        context: { shipmentId, total: formatCents(calc.totalCents), currency, invoiceNumber: ref },
         ip: clientIp(req),
         conn,
       });

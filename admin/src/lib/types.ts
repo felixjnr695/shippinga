@@ -172,6 +172,7 @@ export interface InvoiceDetail {
 
 export interface Payment {
   id: number;
+  paymentReference?: string | null;
   invoiceId: number;
   invoiceNumber: string;
   shipmentId: number;
@@ -193,6 +194,7 @@ export interface Receipt {
   id: number;
   receiptNumber: string;
   paymentId: number;
+  paymentReference?: string | null;
   invoiceId: number;
   invoiceNumber: string;
   shipmentId: number;

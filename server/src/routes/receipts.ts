@@ -19,6 +19,7 @@ function mapReceipt(row: Record<string, any>) {
     id: Number(row.id),
     receiptNumber: row.receipt_number,
     paymentId: Number(row.payment_id),
+    paymentReference: row.payment_reference ?? null,
     invoiceId: Number(row.invoice_id),
     invoiceNumber: row.invoice_number ?? null,
     shipmentId: Number(row.shipment_id),
@@ -38,7 +39,7 @@ function mapReceipt(row: Record<string, any>) {
   };
 }
 
-const RECEIPT_SELECT = `SELECT r.*, i.invoice_number, i.billing_name, i.billing_company, i.billing_email, s.tracking_reference, p.status AS payment_status
+const RECEIPT_SELECT = `SELECT r.*, i.invoice_number, i.billing_name, i.billing_company, i.billing_email, s.tracking_reference, p.status AS payment_status, p.payment_reference
   FROM receipts r JOIN invoices i ON i.id = r.invoice_id JOIN shipments s ON s.id = r.shipment_id JOIN payments p ON p.id = r.payment_id`;
 
 router.get(
@@ -50,8 +51,8 @@ router.get(
     const q = String(req.query.q || '').trim();
     if (q) {
       const term = likeTerm(q);
-      where.push('(r.receipt_number LIKE ? OR i.invoice_number LIKE ? OR s.tracking_reference LIKE ? OR r.verification_ref LIKE ?)');
-      params.push(term, term, term, term);
+      where.push('(r.receipt_number LIKE ? OR p.payment_reference LIKE ? OR i.invoice_number LIKE ? OR s.tracking_reference LIKE ? OR r.verification_ref LIKE ?)');
+      params.push(term, term, term, term, term);
     }
     if (req.query.invoiceId) {
       where.push('r.invoice_id = ?');
@@ -121,7 +122,8 @@ async function renderPdf(id: number): Promise<{ pdf: Buffer; filename: string; r
       remainingAfterCents: parseCents(r.remaining_after),
       trackingReference: r.tracking_reference,
       payerName: detail.payment?.payer_name ?? null,
-      paymentReference: detail.payment?.reference_number ?? null,
+      paymentReference: r.payment_reference || detail.payment?.payment_reference || null,
+      transactionReference: detail.payment?.reference_number ?? null,
       customerName: r.billing_name || 'Customer',
       customerCompany: r.billing_company,
       customerEmail: r.billing_email,

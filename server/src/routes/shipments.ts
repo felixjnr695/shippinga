@@ -8,6 +8,7 @@ import { toMysqlUtc } from '../lib/datetime';
 import { writeAudit } from '../lib/audit';
 import { clientIp } from '../lib/auth';
 import { createShipment, getShipmentFinancials } from '../services/shipments';
+import { renderTrackingDocumentByShipmentId } from '../services/tracking-document';
 import type { AuthedRequest } from '../middleware/auth';
 
 const router = Router();
@@ -539,5 +540,18 @@ export function mapEvent(row: Record<string, any>) {
     updatedAt: row.updated_at,
   };
 }
+
+router.get(
+  '/:id/tracking-document.pdf',
+  asyncHandler(async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) throw ApiError.badRequest('Invalid shipment id');
+    const { pdf, filename } = await renderTrackingDocumentByShipmentId(id);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
+    res.setHeader('Cache-Control', 'no-store');
+    res.send(pdf);
+  }),
+);
 
 export default router;

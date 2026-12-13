@@ -120,6 +120,9 @@ export const publicApi = {
   tracking(reference: string): Promise<{ shipment: TrackingShipment }> {
     return request(`/api/public/tracking/${encodeURIComponent(reference)}`);
   },
+  trackingDocumentUrl(reference: string): string {
+    return `${BASE}/api/public/tracking/${encodeURIComponent(reference)}/document.pdf`;
+  },
   mapConfig(): Promise<MapConfig> {
     return request('/api/public/map-config');
   },

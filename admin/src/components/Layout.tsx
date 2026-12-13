@@ -91,9 +91,11 @@ export function Layout() {
     <div className="app-shell">
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="brand">
-          <div className="brand-mark">GTN</div>
+          <div className="brand-mark" aria-hidden="true">
+            <img src="/brand/gtn-mark.svg" alt="" width="42" height="42" />
+          </div>
           <div>
-            <div className="brand-name">Global Transport</div>
+            <div className="brand-name">Global Transport Network</div>
             <div className="brand-sub">Operations console</div>
           </div>
         </div>

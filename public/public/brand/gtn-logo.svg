@@ -1,11 +1,25 @@
-<svg viewBox="0 0 560 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GTN — Global Transport Network">
-  <rect x="8" y="18" width="104" height="104" rx="24" fill="#0B1B2B"/>
-  <path d="M37 45h23a25 25 0 1 1 0 50H37V45Z" fill="none" stroke="#FBFAF7" stroke-width="6"/>
-  <path d="M61 70h23" stroke="#2E7C8C" stroke-width="6" stroke-linecap="round"/>
-  <path d="M79 54l12 16-12 16" fill="none" stroke="#FBFAF7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="40" cy="70" r="5" fill="#E4573D"/>
-  <circle cx="61" cy="45" r="3" fill="#2E7C8C"/>
-  <circle cx="61" cy="95" r="3" fill="#2E7C8C"/>
-  <text x="136" y="71" font-family="Manrope, Arial, sans-serif" font-size="45" font-weight="800" letter-spacing="-1" fill="#0B1B2B">GTN</text>
-  <text x="138" y="99" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="#2E7C8C">GLOBAL TRANSPORT NETWORK</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 72" role="img" aria-label="Global Transport Network">
+  <defs>
+    <style>
+      .mark-bg{fill:#0B1B2B}
+      .fg{fill:none;stroke:#FBFAF7;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+      .route{fill:none;stroke:#2E7C8C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+      .dot{fill:#E4573D}
+      .node{fill:#FBFAF7}
+      .word{fill:#0B1B2B;font-family:'Manrope','DM Sans',Arial,sans-serif;font-weight:800;font-size:34px;letter-spacing:1.5px}
+      .sub{fill:#41566A;font-family:'DM Sans',Arial,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:4.2px}
+    </style>
+  </defs>
+  <g transform="translate(4 4)">
+    <rect class="mark-bg" x="0" y="0" width="64" height="64" rx="18"/>
+    <circle class="fg" cx="30" cy="32" r="14.5"/>
+    <path class="fg" d="M30 17.5c-4.2 3.8-6.8 8.8-6.8 14.5s2.6 10.7 6.8 14.5c4.2-3.8 6.8-8.8 6.8-14.5s-2.6-10.7-6.8-14.5Z"/>
+    <path class="fg" d="M16.2 32h27.6" opacity=".55"/>
+    <path class="route" d="M14.5 39.5c5.5-1 10.2-3.8 14.2-7.8 4.7-4.7 9.9-7.2 16.8-6.8"/>
+    <path class="route" d="M41.2 21.2l4.8 3.8-5.4 2.7"/>
+    <circle class="dot" cx="14.8" cy="39.3" r="2.3"/>
+    <circle class="node" cx="45.5" cy="24.9" r="1.8"/>
+  </g>
+  <text class="word" x="86" y="38">GTN</text>
+  <text class="sub" x="87" y="58">GLOBAL TRANSPORT NETWORK</text>
 </svg>

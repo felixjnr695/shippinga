@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" role="img" aria-label="GTN">
+  <defs>
+    <style>
+      .mark-bg{fill:#0B1B2B}.fg{fill:none;stroke:#FBFAF7;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+      .route{fill:none;stroke:#2E7C8C;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+      .dot{fill:#E4573D}.node{fill:#FBFAF7}
+      .word{fill:#0B1B2B;font-family:'Manrope','DM Sans',Arial,sans-serif;font-weight:800;font-size:34px;letter-spacing:1.5px}
+    </style>
+  </defs>
+  <g transform="translate(4 4)">
+    <rect class="mark-bg" x="0" y="0" width="64" height="64" rx="18"/>
+    <circle class="fg" cx="30" cy="32" r="14.5"/>
+    <path class="fg" d="M30 17.5c-4.2 3.8-6.8 8.8-6.8 14.5s2.6 10.7 6.8 14.5c4.2-3.8 6.8-8.8 6.8-14.5s-2.6-10.7-6.8-14.5Z"/>
+    <path class="fg" d="M16.2 32h27.6" opacity=".55"/>
+    <path class="route" d="M14.5 39.5c5.5-1 10.2-3.8 14.2-7.8 4.7-4.7 9.9-7.2 16.8-6.8"/>
+    <path class="route" d="M41.2 21.2l4.8 3.8-5.4 2.7"/>
+    <circle class="dot" cx="14.8" cy="39.3" r="2.3"/>
+    <circle class="node" cx="45.5" cy="24.9" r="1.8"/>
+  </g>
+  <text class="word" x="86" y="45">GTN</text>
+</svg>

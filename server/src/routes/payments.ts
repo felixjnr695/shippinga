@@ -5,7 +5,7 @@ import { execute, query, queryOne, withTransaction } from '../db/pool';
 import { ApiError, asyncHandler } from '../lib/errors';
 import { parseBody, parsePagination, likeTerm } from '../lib/http';
 import { formatCents, parseCents } from '../lib/money';
-import { receiptNumber, sha256, verificationReference } from '../lib/ids';
+import { paymentReference, receiptReference, sha256, verificationReference } from '../lib/ids';
 import { toDateOnly } from '../lib/datetime';
 import { writeAudit } from '../lib/audit';
 import { clientIp } from '../lib/auth';
@@ -29,6 +29,7 @@ export async function recomputeInvoicePaid(conn: PoolConnection, invoiceId: numb
 function mapPayment(row: Record<string, any>) {
   return {
     id: Number(row.id),
+    paymentReference: row.payment_reference ?? null,
     invoiceId: Number(row.invoice_id),
     invoiceNumber: row.invoice_number ?? null,
     shipmentId: Number(row.shipment_id),
@@ -56,8 +57,8 @@ router.get(
     const q = String(req.query.q || '').trim();
     if (q) {
       const term = likeTerm(q);
-      where.push('(i.invoice_number LIKE ? OR s.tracking_reference LIKE ? OR p.reference_number LIKE ? OR p.payer_name LIKE ?)');
-      params.push(term, term, term, term);
+      where.push('(p.payment_reference LIKE ? OR i.invoice_number LIKE ? OR s.tracking_reference LIKE ? OR p.reference_number LIKE ? OR p.payer_name LIKE ?)');
+      params.push(term, term, term, term, term);
     }
     if (req.query.invoiceId) {
       where.push('p.invoice_id = ?');
@@ -148,47 +149,72 @@ router.post(
         });
       }
 
-      const [pResult] = await conn.execute(
-        `INSERT INTO payments (invoice_id, shipment_id, amount, currency, received_date, reference_number, payer_name, note, status, recorded_by, idempotency_key, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'confirmed', ?, ?, UTC_TIMESTAMP(3))`,
-        [
-          invoiceId,
-          invoice.shipment_id,
-          formatCents(amountCents),
-          invoice.currency,
-          receivedDate,
-          data.referenceNumber || null,
-          data.payerName || null,
-          data.note || null,
-          user.id,
-          idempotencyKey,
-        ],
-      );
-      const paymentId = Number((pResult as { insertId: number }).insertId);
+      let paymentId = 0;
+      let payRef = '';
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        payRef = paymentReference();
+        try {
+          const [pResult] = await conn.execute(
+            `INSERT INTO payments (payment_reference, invoice_id, shipment_id, amount, currency, received_date, reference_number, payer_name, note, status, recorded_by, idempotency_key, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirmed', ?, ?, UTC_TIMESTAMP(3))`,
+            [
+              payRef,
+              invoiceId,
+              invoice.shipment_id,
+              formatCents(amountCents),
+              invoice.currency,
+              receivedDate,
+              data.referenceNumber || null,
+              data.payerName || null,
+              data.note || null,
+              user.id,
+              idempotencyKey,
+            ],
+          );
+          paymentId = Number((pResult as { insertId: number }).insertId);
+          break;
+        } catch (err) {
+          if ((err as { code?: string }).code === 'ER_DUP_ENTRY' && attempt < 5) continue;
+          throw err;
+        }
+      }
+      if (!paymentId) throw ApiError.conflict('Could not generate a unique payment reference. Please try again.');
       const newPaid = currentPaid + amountCents;
       const remaining = totalCents - newPaid;
       const status = invoiceStatusFor(totalCents, newPaid, invoice.due_date, invoice.status);
       await conn.execute('UPDATE invoices SET amount_paid = ?, status = ?, updated_at = UTC_TIMESTAMP(3) WHERE id = ?', [formatCents(newPaid), status, invoiceId]);
 
-      const [rResult] = await conn.execute(
-        `INSERT INTO receipts (payment_id, invoice_id, shipment_id, amount, currency, payment_date, invoice_total, total_paid_after, remaining_after, verification_ref, issued_at, created_by, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3), ?, UTC_TIMESTAMP(3))`,
-        [
-          paymentId,
-          invoiceId,
-          invoice.shipment_id,
-          formatCents(amountCents),
-          invoice.currency,
-          receivedDate,
-          formatCents(totalCents),
-          formatCents(newPaid),
-          formatCents(remaining),
-          verificationReference(),
-          user.id,
-        ],
-      );
-      const receiptId = Number((rResult as { insertId: number }).insertId);
-      await conn.execute('UPDATE receipts SET receipt_number = ? WHERE id = ?', [receiptNumber(receiptId), receiptId]);
+      let receiptId = 0;
+      let rRef = '';
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        rRef = receiptReference();
+        try {
+          const [rResult] = await conn.execute(
+            `INSERT INTO receipts (receipt_number, payment_id, invoice_id, shipment_id, amount, currency, payment_date, invoice_total, total_paid_after, remaining_after, verification_ref, issued_at, created_by, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(3), ?, UTC_TIMESTAMP(3))`,
+            [
+              rRef,
+              paymentId,
+              invoiceId,
+              invoice.shipment_id,
+              formatCents(amountCents),
+              invoice.currency,
+              receivedDate,
+              formatCents(totalCents),
+              formatCents(newPaid),
+              formatCents(remaining),
+              verificationReference(),
+              user.id,
+            ],
+          );
+          receiptId = Number((rResult as { insertId: number }).insertId);
+          break;
+        } catch (err) {
+          if ((err as { code?: string }).code === 'ER_DUP_ENTRY' && attempt < 5) continue;
+          throw err;
+        }
+      }
+      if (!receiptId) throw ApiError.conflict('Could not generate a unique receipt reference. Please try again.');
 
       await writeAudit({
         actorId: user.id,

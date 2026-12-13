@@ -8,6 +8,7 @@ import { enquiryReference, quoteReference } from '../lib/ids';
 import { getMapSettings } from '../services/settings';
 import { findOrCreateCustomerByEmail } from '../services/crm';
 import { buildPublicTracking } from '../services/public-tracking';
+import { renderTrackingDocumentByReference } from '../services/tracking-document';
 
 const router = Router();
 
@@ -93,6 +94,20 @@ router.get(
     );
 
     res.json({ shipment: buildPublicTracking(shipment, events) });
+  }),
+);
+
+router.get(
+  '/tracking/:reference/document.pdf',
+  trackingLimiter,
+  asyncHandler(async (req, res) => {
+    const reference = String(req.params.reference || '').trim().toUpperCase();
+    if (!reference || reference.length > 40) throw ApiError.badRequest('Enter a tracking reference');
+    const { pdf, filename } = await renderTrackingDocumentByReference(reference);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
+    res.setHeader('Cache-Control', 'no-store');
+    res.send(pdf);
   }),
 );
 

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Search, MapPin, Package, ArrowRight, AlertTriangle, CheckCircle2, Clock3, Route, ShieldCheck, CircleDashed } from 'lucide-react';
+import { Search, MapPin, Package, ArrowRight, AlertTriangle, CheckCircle2, Clock3, Route, ShieldCheck, CircleDashed, Download, Printer, Copy } from 'lucide-react';
 import { SEO } from '../components/common/SEO';
 import { publicApi, PublicApiError, type MapConfig, type TrackingEvent, type TrackingShipment } from '../lib/api';
 
@@ -183,6 +183,7 @@ function Progress({ status }: { status: string }) {
 }
 
 function ShipmentResult({ shipment }: { shipment: TrackingShipment }) {
+  const docUrl = publicApi.trackingDocumentUrl(shipment.trackingReference);
   const dimensions = shipment.packageDimensions
     ? [
         shipment.packageDimensions.lengthCm !== null ? `${shipment.packageDimensions.lengthCm} cm L` : null,
@@ -227,9 +228,16 @@ function ShipmentResult({ shipment }: { shipment: TrackingShipment }) {
             <span>{shipment.destination || 'Destination not recorded'}</span>
           </p>
         </div>
-        <div className={`track-status-pill track-status-pill--${tone}`} aria-label={`Current status: ${statusLabel(shipment.currentStatus)}`}>
-          {tone === 'good' ? <CheckCircle2 size={16} aria-hidden="true" /> : tone === 'bad' || tone === 'warn' ? <AlertTriangle size={16} aria-hidden="true" /> : <Clock3 size={16} aria-hidden="true" />}
-          <span>{statusLabel(shipment.currentStatus)}</span>
+        <div className="track-summary-actions">
+          <div className={`track-status-pill track-status-pill--${tone}`} aria-label={`Current status: ${statusLabel(shipment.currentStatus)}`}>
+            {tone === 'good' ? <CheckCircle2 size={16} aria-hidden="true" /> : tone === 'bad' || tone === 'warn' ? <AlertTriangle size={16} aria-hidden="true" /> : <Clock3 size={16} aria-hidden="true" />}
+            <span>{statusLabel(shipment.currentStatus)}</span>
+          </div>
+          <div className="track-doc-actions">
+            <a className="button button--outline track-doc-btn" href={docUrl} target="_blank" rel="noreferrer">
+              <Printer size={15} aria-hidden="true" /> Print / Download PDF
+            </a>
+          </div>
         </div>
       </div>
 
@@ -289,6 +297,19 @@ function ShipmentResult({ shipment }: { shipment: TrackingShipment }) {
 
         <PartyCard title="SENDER" party={shipment.sender} />
         <PartyCard title="RECEIVER" party={shipment.receiver} />
+
+        <section className="track-card">
+          <p className="eyebrow"><span className="eyebrow-dot" />TRACKING DOCUMENT</p>
+          <h3>Share or print</h3>
+          <p className="track-muted">Download the official GTN tracking document with a scannable QR code to share with the receiver.</p>
+          <div className="track-doc-actions track-doc-actions--stack">
+            <a className="button button--outline track-doc-btn" href={docUrl} target="_blank" rel="noreferrer"><Download size={15} aria-hidden="true" /> Download tracking document</a>
+            <button type="button" className="button button--ghost track-doc-btn" onClick={() => { void navigator.clipboard?.writeText(window.location.href); }}>
+              <Copy size={15} aria-hidden="true" /> Copy tracking link
+            </button>
+          </div>
+          <p className="track-muted" style={{ marginTop: '0.75rem', fontSize: '0.8rem' }}>The QR code on the PDF opens this live tracking page.</p>
+        </section>
 
         <section className="track-card track-card--note">
           <p className="eyebrow"><span className="eyebrow-dot" />NEED HELP?</p>
