@@ -215,7 +215,7 @@ export interface Receipt {
 
 export interface ReceiptDetail {
   receipt: Receipt;
-  payment: { referenceNumber: string | null; payerName: string | null; note: string | null; status: string; createdAt: string };
+  payment: { paymentReference?: string | null; referenceNumber: string | null; payerName: string | null; note: string | null; status: string; createdAt: string };
 }
 
 export interface Quote {

@@ -58,7 +58,8 @@ export function ReceiptDetailPage() {
               { label: 'Email', value: receipt.customerEmail || '—' },
               { label: 'Invoice', value: <Link className="mono" to={`/invoices/${receipt.invoiceId}`}>{receipt.invoiceNumber}</Link> },
               { label: 'Shipment', value: <Link className="mono" to={`/shipments/${receipt.shipmentId}`}>{receipt.trackingReference}</Link> },
-              { label: 'Payment reference', value: payment.referenceNumber || '—' },
+              { label: 'Payment reference', value: <span className="mono">{receipt.paymentReference || payment.paymentReference || '—'}</span> },
+              { label: 'Transaction reference', value: payment.referenceNumber || '—' },
               { label: 'Payer', value: payment.payerName || '—' },
               { label: 'Payment note', value: payment.note || '—' },
             ]}

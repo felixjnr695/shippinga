@@ -77,6 +77,7 @@ export function ShipmentDetailPage() {
         actions={
           <>
             <button type="button" className="btn btn-secondary" onClick={() => setEditOpen(true)}>Edit</button>
+            <a className="btn btn-secondary" href={api.shipments.trackingDocumentUrl(shipment.id)} target="_blank" rel="noreferrer"><Icon name="download" size={16} /> Tracking document</a>
             <button type="button" className="btn btn-secondary" onClick={() => setEmailOpen(true)}><Icon name="email" size={16} /> Email customer</button>
             <button type="button" className="btn btn-primary" onClick={() => setEventOpen(true)}><Icon name="add" size={16} /> Tracking update</button>
           </>

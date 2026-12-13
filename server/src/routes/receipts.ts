@@ -39,20 +39,41 @@ function mapReceipt(row: Record<string, any>) {
   };
 }
 
-const RECEIPT_SELECT = `SELECT r.*, i.invoice_number, i.billing_name, i.billing_company, i.billing_email, s.tracking_reference, p.status AS payment_status, p.payment_reference
+let paymentRefColumn: boolean | null = null;
+
+async function hasPaymentReferenceColumn(): Promise<boolean> {
+  if (paymentRefColumn === null) {
+    const row = await queryOne<{ c: number }>(
+      `SELECT COUNT(*) AS c FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'payments' AND COLUMN_NAME = 'payment_reference'`,
+    );
+    paymentRefColumn = Number(row?.c ?? 0) > 0;
+  }
+  return paymentRefColumn;
+}
+
+function receiptSelect(withPaymentReference: boolean): string {
+  return `SELECT r.*, i.invoice_number, i.billing_name, i.billing_company, i.billing_email, s.tracking_reference, p.status AS payment_status${withPaymentReference ? ', p.payment_reference' : ''}
   FROM receipts r JOIN invoices i ON i.id = r.invoice_id JOIN shipments s ON s.id = r.shipment_id JOIN payments p ON p.id = r.payment_id`;
+}
 
 router.get(
   '/',
   asyncHandler(async (req, res) => {
     const { page, pageSize, offset } = parsePagination(req);
+    const withPaymentReference = await hasPaymentReferenceColumn();
+    const select = receiptSelect(withPaymentReference);
     const where: string[] = ['1=1'];
     const params: unknown[] = [];
     const q = String(req.query.q || '').trim();
     if (q) {
       const term = likeTerm(q);
-      where.push('(r.receipt_number LIKE ? OR p.payment_reference LIKE ? OR i.invoice_number LIKE ? OR s.tracking_reference LIKE ? OR r.verification_ref LIKE ?)');
-      params.push(term, term, term, term, term);
+      if (withPaymentReference) {
+        where.push('(r.receipt_number LIKE ? OR p.payment_reference LIKE ? OR i.invoice_number LIKE ? OR s.tracking_reference LIKE ? OR r.verification_ref LIKE ?)');
+        params.push(term, term, term, term, term);
+      } else {
+        where.push('(r.receipt_number LIKE ? OR i.invoice_number LIKE ? OR s.tracking_reference LIKE ? OR r.verification_ref LIKE ?)');
+        params.push(term, term, term, term);
+      }
     }
     if (req.query.invoiceId) {
       where.push('r.invoice_id = ?');
@@ -71,7 +92,7 @@ router.get(
       params.push(toDateOnly(req.query.to));
     }
     const whereSql = where.join(' AND ');
-    const base = `${RECEIPT_SELECT} WHERE ${whereSql}`;
+    const base = `${select} WHERE ${whereSql}`;
     const count = await queryOne<{ total: number }>(`SELECT COUNT(*) AS total FROM (${base}) t`, params);
     const sum = await queryOne<{ amount: string }>(`SELECT COALESCE(SUM(amount), 0) AS amount FROM (${base}) t`, params);
     const rows = await query<Record<string, any>>(`${base} ORDER BY r.issued_at DESC, r.id DESC LIMIT ? OFFSET ?`, [...params, pageSize, offset]);
@@ -80,10 +101,13 @@ router.get(
 );
 
 async function loadReceipt(id: number) {
-  const row = await queryOne<Record<string, any>>(`${RECEIPT_SELECT} WHERE r.id = ?`, [id]);
+  const withPaymentReference = await hasPaymentReferenceColumn();
+  const row = await queryOne<Record<string, any>>(`${receiptSelect(withPaymentReference)} WHERE r.id = ?`, [id]);
   if (!row) throw ApiError.notFound('Receipt not found');
   const payment = await queryOne<Record<string, any>>('SELECT * FROM payments WHERE id = ?', [row.payment_id]);
-  return { receipt: mapReceipt(row), raw: row, payment };
+  const receipt = mapReceipt(row);
+  if (payment?.payment_reference) receipt.paymentReference = String(payment.payment_reference);
+  return { receipt, raw: row, payment };
 }
 
 router.get(
@@ -94,6 +118,7 @@ router.get(
       receipt: detail.receipt,
       payment: detail.payment
         ? {
+            paymentReference: detail.payment.payment_reference ?? null,
             referenceNumber: detail.payment.reference_number,
             payerName: detail.payment.payer_name,
             note: detail.payment.note,
